@@ -1,0 +1,46 @@
+{
+  "name": "conditional-visualizer",
+  "displayName": "Conditional Logic Visualizer",
+  "publisher": "local-user",
+  "description": "Visualizes conditional branches in C# code",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "conditionalVisualizer.start",
+        "title": "Visualize Conditionals"
+      },
+      {
+        "command": "conditionalVisualizer.traceLine",
+        "title": "Trace Logic to Line"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "conditionalVisualizer.traceLine",
+          "group": "navigation",
+          "when": "editorHasSelection"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "18.x",
+    "typescript": "^5.1.3"
+  }
+}
